@@ -1,0 +1,35 @@
+<!-- S2 区间测速 10–25（来自样片）-->
+<section class="scene" data-l="10-25">
+<div class="hdr"><b>区间测速</b><span class="tag">把三个词讲明白</span></div>
+<svg class="fig" width="1920" height="1080">
+ <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f2430"/></marker>
+  <clipPath id="win"><rect x="150" y="100" width="1110" height="540"/></clipPath></defs>
+ <g id="axes" data-in="10:.05"></g>
+ <path id="crv" class="pen" data-in="10:.2" fill="none" stroke="#2b6cb0" stroke-width="5"/>
+ <g id="car" data-in="10:.5" data-out="11:.2"></g>
+ <g id="brk" data-in="11:.5" data-out="15:0"></g>
+ <line id="sec" data-in="13:.2" data-out="18:.25" stroke="#d64545" stroke-width="4" clip-path="url(#win)"/>
+ <line id="tan" data-in="18:.2" stroke="#2b6cb0" stroke-width="5" stroke-dasharray="14 8" clip-path="url(#win)"/>
+ <g id="p0" data-in="11:.35"></g>
+ <g id="p1" data-in="11:.45" data-out="18:.25"></g>
+ <text id="slab" data-in="13:.4" data-out="18:.15" font-family="KaiTi" font-weight="700" font-size="32" fill="#d64545" stroke="#fbfaf6" stroke-width="7" paint-order="stroke"></text>
+ <text id="tlab" data-in="18:.5" font-family="KaiTi" font-weight="700" font-size="32" fill="#2b6cb0" stroke="#fbfaf6" stroke-width="7" paint-order="stroke">切线斜率 = 2（那一刻的速度）</text>
+ <g id="corner" data-in="19:.2" data-out="21:0"></g>
+</svg>
+<!-- 下方：写下来 -->
+<div class="r" style="left:90px;top:655px" data-in="12:.55"><span class="k">平均</span><span class="tex" data-tex="\dfrac{\Delta s}{\Delta t}=\dfrac{f(t_0+\Delta t)-f(t_0)}{\Delta t}"></span><span class="hw blue" style="font-size:28px">割线斜率</span></div>
+<div class="r" style="left:90px;top:742px" data-in="17:.45"><span class="k">导数</span><span class="tex" data-tex="f'(t_0)=\lim_{\Delta t\to0}\dfrac{f(t_0+\Delta t)-f(t_0)}{\Delta t}"></span><span class="hw blue" style="font-size:28px" data-in="18:.6">切线斜率</span></div>
+<div class="r" style="left:90px;top:832px;opacity:0" data-in="21:.6"><span class="k">反过来</span><span class="tex" data-tex="f(t_0+\Delta t)-f(t_0)\approx f'(t_0)\cdot\Delta t"></span><span class="hw red" style="font-size:28px">两道题的钥匙</span></div>
+<!-- 右栏 -->
+<div class="note ref" style="top:120px" data-in="12:.4" data-out="15:0"><span class="t">参考 · 平均变化率</span><div class="b">f 的增量 ÷ t 的增量<br>= 这一段的平均速度</div></div>
+<div class="tb" style="top:120px" data-in="16:.05" data-out="19:0"><div class="h">s = t²，从 t = 1 出发</div>
+ <div class="row" style="opacity:0" data-in="16:.27"><span>Δt = 1</span><span>平均速度 <b>3</b></span></div>
+ <div class="row" style="opacity:0" data-in="16:.47"><span>Δt = 0.1</span><span>平均速度 <b>2.1</b></span></div>
+ <div class="row" style="opacity:0" data-in="16:.73"><span>Δt = 0.01</span><span>平均速度 <b>2.01</b></span></div>
+ <div class="row" style="opacity:0;border:none" data-in="16:.92"><span>Δt → 0</span><span>→ <b>2</b></span></div></div>
+<div class="note mem" style="top:420px" data-in="20:.25" data-out="22:0"><span class="t">记忆点 · 可导</span><div class="b">平均变化率的极限<br><span class="red">存在</span>，就叫可导</div></div>
+<div class="qc" style="top:120px;left:1300px;width:540px;padding:14px 22px 16px 40px" data-in="23:.05"><span class="src">2022 · 数二 第17题</span><div class="st" style="font-size:26px;line-height:1.6"><span class="tex" data-tex="\lim_{x\to0}\dfrac{f(e^{x^2})-3f(1+\sin^2x)}{x^2}=2"></span>，求 <span class="tex" data-tex="f'(1)"></span><br><span class="red" data-in="23:.55">小区间 = <span class="tex" data-tex="e^{x^2}-1\to0"></span></span></div></div>
+<div class="note mem" style="top:420px" data-in="24:.3"><span class="t">记忆点 · 凑</span><div class="b"><span class="tex" data-tex="\dfrac{f(e^{x^2})-f(1)}{e^{x^2}-1}\to f'(1)"></span></div></div>
+<div class="panel" data-in="25:.45"><div style="font-size:26px;font-weight:900;color:var(--blue);letter-spacing:4px">一句话记下来</div>
+ <div class="big">先<span style="color:var(--red)">凑出平均变化率</span>，<br>再让<span style="color:var(--red)">小区间缩到 0</span>。</div></div>
+</section>

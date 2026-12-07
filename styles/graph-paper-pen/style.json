@@ -1,0 +1,17 @@
+{
+ "slug": "graph-paper-pen",
+ "num": "01",
+ "en": "Graph Paper & Red-Blue Pen",
+ "cn": "方格纸红蓝笔",
+ "alias_cn": ["从零高数"],
+ "category_en": "Sketch & Board",
+ "category_cn": "速写板书",
+ "film": "Derivative by Definition, Step by Step from Zero",
+ "film_cn": "导数定义大题从 0 跟做",
+ "line": "A highway speed trap turns a secant into a tangent, then the same one-liner solves two exam problems line by line on graph paper.",
+ "line_cn": "区间测速把割线收成切线，再用同一句话，在方格纸上一行一行跟做两道真题。",
+ "uses": ["Exam problem walkthroughs", "Zero-basis math lessons", "Step-by-step derivations"],
+ "uses_cn": ["真题跟做", "零基础数学课", "逐步推导"],
+ "frame_sec": 345.0,
+ "dur": 542.3
+}

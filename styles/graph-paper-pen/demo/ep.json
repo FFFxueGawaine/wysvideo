@@ -1,0 +1,7 @@
+{
+ "title": "导数定义大题从0跟做", "out_name": "导数定义大题从0跟做_一点处的导数", "sample": "10-25",
+ "voice": "wolaolaolao", "speed": 0.9, "bgm_volume": 0.08, "music_style": "a",
+ "tts_replace": [["数二","树二"],["数一","树一"],["ln","L N"],["arctan","arc tan"]],
+ "breaks": [40, 52],
+ "route_html": "<div class=\"route\" id=\"route\" data-range=\"34:0-58:0\" data-steps=\"35=0 37=1 39=2 40=1 41=2 47=0 55=1 56=2\"><span>① 看分子</span><span>② 凑平均变化率</span><span>③ 小区间缩到 0</span></div>"
+}

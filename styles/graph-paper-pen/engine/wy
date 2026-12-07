@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# 方格纸红蓝笔入口（Git Bash）：wy <命令> <样片|正片> ...；换 python 用环境变量 WY_PY
+PYTHONIOENCODING=utf-8 exec "${WY_PY:-D:/Miniconda/envs/ag/python.exe}" -X utf8 "$(dirname "$0")/wy.py" "$@"

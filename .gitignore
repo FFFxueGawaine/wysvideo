@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+node_modules/
+# 每期工程的生成物（如果在仓库里试跑）
+**/voice/
+**/dlg/
+**/shots/
+**/out/
+*.wav
+*.mp4
+data.js
+page.html
+sheet.jpg
+script.json
+todo.txt
+projects/

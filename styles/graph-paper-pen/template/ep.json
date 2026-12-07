@@ -1,0 +1,16 @@
+{
+ "title": "{{片名}}",
+ "out_name": "{{片名}}",
+ "script": "文案v1.md",
+ "sample": "6-8",
+ "voice": "wolaolaolao",
+ "speed": 0.9,
+ "bgm_volume": 0.08,
+ "music_style": "a",
+ "tts_replace": [["数二", "树二"], ["数一", "树一"], ["数三", "树三"], ["ln", "L N"], ["arctan", "arc tan"], ["λ", "兰姆达"], ["ξ", "克西"], ["π", "派"]],
+ "tts_override": {},
+ "breaks": [],
+ "gaps": {"line": 0.7, "stop": 0.8, "chapter": 1.2},
+ "workers": 5,
+ "route_html": "<div class=\"route\" id=\"route\" data-range=\"9:0-13:0\" data-steps=\"9=0 10=1 11=2\"><span>① 第一步</span><span>② 第二步</span><span>③ 第三步</span></div>"
+}

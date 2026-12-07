@@ -1,0 +1,17 @@
+<!-- S6b 2025：凑平均变化率 52–57 -->
+<section class="scene" data-l="52-57">
+ <div class="hdr"><b>2025 · 数二 第18题</b><span class="tag">凑出平均变化率</span></div>
+ <div class="qc mini2" style="top:100px" data-in="52:.02"><span class="src">2025 · 数二 第18题</span>
+  <div class="st">f 在 x = 0 处连续，<span class="tex" data-tex="\lim_{x\to0}\dfrac{xf(x)-e^{2\sin x}+1}{\ln(1+x)+\ln(1-x)}=-3"></span>，证 f 在 0 处可导，求 <span class="tex" data-tex="f'(0)"></span></div></div>
+ <div class="rows sm" style="left:90px;top:250px">
+  <div class="r" style="top:0" data-in="52:.3"><span class="k">分子</span><span class="tex" data-tex="xf(x)-\big(1+2x+2x^2\big)+1=xf(x)-2x-2x^2+o(x^2)"></span></div>
+  <div class="r" style="top:85px" data-in="52:.8"><span class="k">要</span><span class="tex" data-tex="\approx 3x^2"></span></div>
+  <div class="r" style="top:170px" data-in="53:.3"><span class="k">移项</span><span class="tex" data-tex="xf(x)=2x+5x^2+o(x^2)"></span></div>
+  <div class="r" style="top:255px" data-in="53:.75"><span class="k">除以 x</span><span class="rb"><span class="tex" data-tex="f(x)=2+5x+o(x)"></span></span></div>
+  <div class="r" style="top:345px" data-in="54:.4"><span class="k">连续</span><span class="tex" data-tex="f(0)=\lim_{x\to0}f(x)=2"></span></div>
+  <div class="r" style="top:440px" data-in="55:.35"><span class="k">凑</span><span class="tex" data-tex="\dfrac{f(x)-f(0)}{x}=\dfrac{5x+o(x)}{x}=5+o(1)\ \to\ 5"></span></div>
+ </div>
+ <div class="res" style="left:90px;top:810px" data-in="56:.3"><span class="k">答案</span>极限存在，f 在 0 处可导，<span class="tex" data-tex="f'(0)=5"></span></div>
+ <div class="note mem" style="top:250px" data-in="53:.8" data-out="57:0"><span class="t">记忆点 · 展开到哪</span><div class="b">分母 ∼ x²，<br>分子就展开到 <span class="red">x² 那一阶</span></div></div>
+ <div class="note ref ok" style="top:250px" data-in="57:.12"><span class="t">验算 · 取 f(x) = 2 + 5x</span><div class="b">分子 ≈ <span class="tex" data-tex="3x^2"></span>，分母 ≈ <span class="tex" data-tex="-x^2"></span><br>比值 → −3　<span class="grn">✓ 对上了</span></div></div>
+</section>

@@ -1,0 +1,14 @@
+<!-- S5b 2022：凑第二块，解出 f′(1) 40–44 -->
+<section class="scene" data-l="40-44">
+ <div class="hdr"><b>2022 · 数二 第17题</b><span class="tag">凑第二块 · 解出 f′(1)</span></div>
+ <div class="qc mini2" style="top:100px" data-in="40:.02"><span class="src">2022 · 数二 第17题</span>
+  <div class="st">f 在 x = 1 处可导，<span class="tex" data-tex="\lim_{x\to0}\dfrac{f(e^{x^2})-3f(1+\sin^2x)}{x^2}=2"></span>，求 <span class="tex" data-tex="f'(1)"></span></div></div>
+ <div class="rows sm" style="left:90px;top:250px">
+  <div class="r" style="top:0" data-in="40:.3"><span class="k">第二块</span><span class="tex" data-tex="3\cdot\dfrac{f(1+\sin^2x)-f(1)}{x^2}"></span></div>
+  <div class="r" style="top:115px" data-in="40:.8"><span class="k">凑</span><span class="tex" data-tex="=3\cdot\underbrace{\dfrac{f(1+{\color{#d64545}\sin^2x})-f(1)}{\color{#d64545}\sin^2x}}_{\to f'(1)}\cdot\underbrace{\dfrac{\sin^2x}{x^2}}_{\to1}\ \to\ 3f'(1)"></span></div>
+  <div class="r" style="top:285px" data-in="42:.25"><span class="k">合起来</span><span class="tex" data-tex="f'(1)-3f'(1)=-2f'(1)=2"></span></div>
+ </div>
+ <div class="res" style="left:90px;top:660px" data-in="43:.3"><span class="k">答案</span><span class="tex" data-tex="f'(1)=-1"></span></div>
+ <div class="note mem" style="top:250px" data-in="41:.6" data-out="44:0"><span class="t">记忆点 · 凑</span><div class="b">f 的增量 ÷ 小区间 × 小区间<br>前一半 → 导数</div></div>
+ <div class="note ref ok" style="top:250px" data-in="44:.12"><span class="t">验算 · 取 f(x) = 1 − x</span><div class="b">f(1) = 0，f′(1) = −1<br>分子 = <span class="tex" data-tex="1-e^{x^2}+3\sin^2x"></span><br><span class="tex" data-tex="\approx -x^2+3x^2=2x^2"></span><br>÷ x² → 2　<span class="grn">✓ 对上了</span></div></div>
+</section>

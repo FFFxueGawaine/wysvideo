@@ -1,0 +1,19 @@
+<!-- S6a 2025：弄清 f(x) 长什么样 45–51 -->
+<section class="scene" data-l="45-51">
+ <div class="hdr"><b>2025 · 数二 第18题</b><span class="tag">先看分母 · 分子展开</span></div>
+ <div class="qc mini2" style="top:100px" data-in="45:.03"><span class="src">2025 · 数二 第18题</span>
+  <div class="st">f 在 x = 0 处连续，<span class="tex" data-tex="\lim_{x\to0}\dfrac{xf(x)-e^{2\sin x}+1}{\ln(1+x)+\ln(1-x)}=-3"></span>，证 f 在 0 处可导，求 <span class="tex" data-tex="f'(0)"></span></div></div>
+ <div class="hw" style="position:absolute;left:90px;top:250px;font-size:32px;color:var(--red);opacity:0" data-in="45:.1" data-out="46:0">同一句话：先凑出平均变化率，再让小区间缩到 0</div>
+ <div class="pausebox" data-in="45:.65" data-out="46:0">⏸ 先按暂停<small>自己写出第一行，写完再继续</small></div>
+ <div class="rows sm" style="left:90px;top:250px">
+  <div class="r" style="top:0" data-in="46:.3"><span class="k">目标</span><span class="tex" data-tex="\lim_{x\to0}\dfrac{f(x)-f(0)}{x}"></span><span class="hw" style="font-size:28px">存在 → 可导</span></div>
+  <div class="r" style="top:105px" data-in="47:.35"><span class="k">分母</span><span class="tex" data-tex="\ln(1+x)+\ln(1-x)=\ln(1-x^2)\sim-x^2"></span></div>
+  <div class="r" style="top:195px" data-in="48:.35"><span class="k">分子</span><span class="tex" data-tex="\sim(-3)\cdot(-x^2)=3x^2"></span><span class="hw red" style="font-size:28px" data-in="48:.75">→ 展开到 x² 这一项</span></div>
+  <div class="r" style="top:285px" data-in="49:.35"><span class="k">泰勒</span><span class="tex" data-tex="e^u=1+u+\dfrac{u^2}{2}+\cdots"></span></div>
+  <div class="r" style="top:390px" data-in="50:.25"><span class="k">u</span><span class="tex" data-tex="u=2\sin x=2x+\cdots,\qquad \dfrac{u^2}{2}=2x^2+\cdots"></span></div>
+  <div class="r" style="top:495px" data-in="51:.3"><span class="k">所以</span><span class="rb"><span class="tex" data-tex="e^{2\sin x}=1+2x+2x^2+o(x^2)"></span></span></div>
+ </div>
+ <div class="note ref" style="top:250px" data-in="47:.55" data-out="49:.2"><span class="t">参考 · 对数</span><div class="b"><span class="tex" data-tex="\ln a+\ln b=\ln(ab)"></span><br><span class="tex" data-tex="\ln(1-x^2)\sim-x^2"></span></div></div>
+ <div class="note ref" style="top:250px" data-in="49:.45"><span class="t">参考 · 泰勒展开</span><div class="b"><span class="tex" data-tex="e^u=1+u+\tfrac{u^2}{2}+\cdots"></span><br><span class="tex" data-tex="\sin x=x-\tfrac{x^3}{6}+\cdots"></span></div></div>
+ <div class="note mem" style="top:520px" data-in="50:.7"><span class="t">记忆点</span><div class="b"><span class="tex" data-tex="o(x^2)"></span>：比 x² 更小的项<br>到 x² 为止，sin x 就是 x</div></div>
+</section>

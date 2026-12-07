@@ -1,0 +1,23 @@
+{
+ "slug": "my-style",
+ "num": "",
+ "en": "My Style",
+ "cn": "我的风格",
+ "alias_cn": [],
+ "category_en": "Sketch & Board",
+ "category_cn": "速写板书",
+ "film": "Title of the Demo Film",
+ "film_cn": "代表作片名",
+ "line": "One sentence: what happens in the demo film.",
+ "line_cn": "一句话：代表作里发生了什么。",
+ "uses": [
+  "Use one",
+  "Use two"
+ ],
+ "uses_cn": [
+  "用途一",
+  "用途二"
+ ],
+ "frame_sec": 0,
+ "dur": 0
+}

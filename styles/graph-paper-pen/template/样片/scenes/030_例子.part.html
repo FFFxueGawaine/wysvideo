@@ -1,0 +1,18 @@
+<!-- S2 生活例子 6–8（样片这一场；正片用 @include 沿用）
+     左边一张图（svg.fig + fig/030_例子.js），说到哪儿标到哪儿；右栏表格 .tb 逐行出现；最后一句出记忆点。 -->
+<section class="scene" data-l="6-8">
+ <div class="hdr"><b>生活例子</b><span class="tag">（例子名）</span></div>
+ <svg class="fig" width="1920" height="1080">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2430"/></marker></defs>
+  <g id="axes" data-in="6:.05"></g>
+  <path id="crv" class="pen" data-in="6:.3" fill="none" stroke="#2b6cb0" stroke-width="5"/>
+  <g id="dot"></g>
+  <path class="pen" data-in="6:.8" d="M560 520 Q620 440 700 470" fill="none" stroke="#d64545" stroke-width="4" marker-end="url(#ah)"/>
+  <g data-in="6:.85" font-family="KaiTi" font-weight="700" font-size="30" fill="#d64545"><text x="710" y="470">说到这儿就标这儿</text></g>
+ </svg>
+ <div class="tb" style="top:120px" data-in="7:.1"><div class="h">算一算</div>
+  <div class="row" data-in="7:.3"><span>x = 1</span><b>3</b></div>
+  <div class="row" data-in="7:.55"><span>x = 0.1</span><b>2.1</b></div>
+  <div class="row" data-in="7:.8"><span>x = 0.01</span><b>2.01</b></div></div>
+ <div class="note mem" style="top:520px" data-in="8:.4"><span class="t">记忆点 · 主线</span><div class="b">（主线一句话）</div></div>
+</section>

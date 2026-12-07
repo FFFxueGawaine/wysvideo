@@ -1,0 +1,18 @@
+<!-- S5a 2022：分子→0，凑第一块 34–39 -->
+<section class="scene" data-l="34-39">
+ <div class="hdr"><b>2022 · 数二 第17题</b><span class="tag">先看分子 · 凑第一块</span></div>
+ <div class="qc mini2" style="top:100px" data-in="34:.05"><span class="src">2022 · 数二 第17题</span>
+  <div class="st">f 在 x = 1 处可导，<span class="tex" data-tex="\lim_{x\to0}\dfrac{f(e^{x^2})-3f(1+\sin^2x)}{x^2}=2"></span>，求 <span class="tex" data-tex="f'(1)"></span></div></div>
+ <div class="pausebox" data-in="34:.45" data-out="35:0">⏸ 先按暂停<small>自己写出第一行，写完再继续</small></div>
+ <div class="rows sm" style="left:90px;top:250px">
+  <div class="r" style="top:0" data-in="35:.3"><span class="k">x → 0</span><span class="tex" data-tex="e^{x^2}\to1,\qquad 1+\sin^2x\to1"></span></div>
+  <div class="r" style="top:85px" data-in="35:.8"><span class="k">分子 →</span><span class="tex" data-tex="f(1)-3f(1)=-2f(1)"></span></div>
+  <div class="r" style="top:170px" data-in="36:.55"><span class="k">必须 → 0</span><span class="tex" data-tex="-2f(1)=0\ \Rightarrow\ "></span><span class="rb"><span class="tex" data-tex="f(1)=0"></span></span></div>
+  <div class="r" style="top:265px" data-in="37:.4"><span class="k">减 f(1)</span><span class="tex" data-tex="\big[f(e^{x^2})-f(1)\big]-3\big[f(1+\sin^2x)-f(1)\big]"></span><span class="hw blue" style="font-size:27px">值不变</span></div>
+  <div class="r" style="top:365px" data-in="38:.45"><span class="k">第一块</span><span class="tex" data-tex="\dfrac{f(e^{x^2})-f(1)}{x^2}=\dfrac{f(1+{\color{#d64545}(e^{x^2}-1)})-f(1)}{\color{#d64545}e^{x^2}-1}\cdot\dfrac{\color{#d64545}e^{x^2}-1}{x^2}"></span></div>
+  <div class="r" style="top:500px" data-in="39:.25"><span class="k">极限</span><span class="tex" data-tex="\underbrace{\dfrac{f(e^{x^2})-f(1)}{e^{x^2}-1}}_{\to f'(1)}\cdot\underbrace{\dfrac{e^{x^2}-1}{x^2}}_{\to1}\ \to\ f'(1)"></span></div>
+ </div>
+ <div class="note ref" style="top:250px" data-in="35:.6" data-out="37:.2"><span class="t">参考 · 可导 ⇒ 连续</span><div class="b">f 在 1 处可导，<br>所以 u → 1 时 f(u) → f(1)</div></div>
+ <div class="note mem" style="top:250px" data-in="37:.55"><span class="t">记忆点 · 减掉 f(1)</span><div class="b">f(1) = 0，<br>每一块减一个 f(1)，值不变</div></div>
+ <div class="note ref" style="top:520px" data-in="38:.3"><span class="t">参考 · 小区间</span><div class="b">小区间 = <span class="tex" data-tex="e^{x^2}-1\to0"></span><br>除以它，再乘以它</div></div>
+</section>
