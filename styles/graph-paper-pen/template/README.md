@@ -1,6 +1,6 @@
 # {{片名}} · {{日期}}_v1
 
-风格：wyseduavi「方格纸红蓝笔」graph-paper-pen（`03-工具与模板/wyseduavi/styles/graph-paper-pen/STYLE.md`）。入口 `wy`（Git Bash：`"D:/AI Video/03-工具与模板/wyseduavi/styles/graph-paper-pen/engine/wy"`；cmd：同目录 `wy.cmd`），在本目录下运行。
+风格：wysvideo「方格纸红蓝笔」graph-paper-pen（`03-工具与模板/wysvideo/styles/graph-paper-pen/STYLE.md`）。入口 `wy`（Git Bash：`"D:/AI Video/03-工具与模板/wysvideo/styles/graph-paper-pen/engine/wy"`；cmd：同目录 `wy.cmd`），在本目录下运行。
 
 - 文案：`文案v1.md`。主线一句话：（待填）
 - 真题：（待填）

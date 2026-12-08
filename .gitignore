@@ -14,3 +14,7 @@ sheet.jpg
 script.json
 todo.txt
 projects/
+
+# gallery 本机预览（含第三方画面）
+gallery/_local/
+gallery/local.html

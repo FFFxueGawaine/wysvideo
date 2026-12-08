@@ -1,0 +1,31 @@
+{
+ "id": "vs03",
+ "slug": "dark-grid-flowchart",
+ "num": "03",
+ "status": "registered",
+ "en": "Dark Grid Flowchart",
+ "cn": "暗底网格图解",
+ "alias_cn": [
+  "3b1b 动态图解 + 暗色流程图"
+ ],
+ "category_en": "Dark Board",
+ "category_cn": "暗场板书",
+ "film_cn": "考研线代解题流程图",
+ "line_cn": "淡蓝坐标网格上铺一张暗色重画的解题流程图，镜头逐支推进，左边 3b1b 式动态图解，右边解题模板。",
+ "uses_cn": [
+  "解题流程图",
+  "知识地图",
+  "题型总览"
+ ],
+ "preview": {
+  "poster_src": "01-视频工程/考研数二解题规律/shots/t0203.0.jpg"
+ },
+ "projects_cn": [
+  "考研线代解题流程图",
+  "考研概率解题流程图",
+  "考研定积分解题流程图",
+  "考研微分解题流程图",
+  "考研数二解题规律",
+  "考研数一概率统计解题规律"
+ ]
+}

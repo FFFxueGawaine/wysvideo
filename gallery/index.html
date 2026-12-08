@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wysvideo · 风格 Gallery</title>
+<style>
+:root{--paper:#f5f2ea;--ink:#16202c;--sub:#5d6672;--line:#d9d4c7;--red:#b23a2e;--blue:#1f4e8c;--gold:#b8892a;--card:#fffdf8}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink)}
+body{margin:0;font:15px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+header{max-width:1320px;margin:0 auto;padding:44px 32px 8px;border-bottom:2px solid var(--ink)}
+.mast{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
+h1{font:700 52px/1.1 "Noto Serif SC","Songti SC","SimSun",serif;margin:14px 0 6px}
+h1 em{font-style:normal;color:var(--red)}
+.dek{color:var(--sub);max-width:820px;margin:0 0 18px}
+nav{max-width:1320px;margin:0 auto;padding:14px 32px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px solid var(--line)}
+nav button{font:inherit;border:1px solid var(--ink);background:none;color:var(--ink);padding:5px 14px;border-radius:999px;cursor:pointer}
+nav button.on{background:var(--ink);color:var(--paper)}
+nav .sep{width:1px;height:22px;background:var(--line);margin:0 6px}
+nav input{margin-left:auto;font:inherit;border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px;width:220px}
+main{max-width:1320px;margin:0 auto;padding:10px 32px 60px}
+section h2{font:700 26px/1.2 "Noto Serif SC",serif;margin:30px 0 4px;display:flex;align-items:baseline;gap:12px}
+section h2 span{font:13px "Noto Sans SC",sans-serif;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:var(--ink)}
+.media{position:relative;aspect-ratio:16/9;background:#e7e2d6;overflow:hidden}
+.card.vert .media{aspect-ratio:16/9}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.vert .media img,.card.vert .media video{object-fit:contain;background:#2a2a2a}
+.media video{opacity:0;transition:opacity .2s}.card.playing video{opacity:1}
+.play{position:absolute;left:10px;bottom:10px;background:rgba(22,32,44,.82);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
+.card.playing .play{display:none}
+.nomedia{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--sub);font-size:13px}
+.zoom{cursor:zoom-in}
+.meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.row{display:flex;gap:6px;align-items:center;font-size:12px}
+.id{font:700 13px "JetBrains Mono",Consolas,monospace;color:var(--red);letter-spacing:.04em}
+.st{border-radius:999px;padding:1px 8px;border:1px solid}
+.st-engine{color:#1d6b3a;border-color:#1d6b3a}.st-registered{color:var(--blue);border-color:var(--blue)}
+.st-cregistered{color:var(--blue);border-color:var(--blue)}.st-cnew{color:var(--gold);border-color:var(--gold)}.st-default{color:#fff;background:var(--red);border-color:var(--red)}
+.cat{margin-left:auto;color:var(--sub)}
+h3{font:700 21px/1.25 "Noto Serif SC",serif;margin:2px 0 0}
+h3 small{display:block;font:400 12px "Noto Sans SC",sans-serif;color:var(--sub);letter-spacing:.03em}
+.slug{font-size:12px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap}
+code{font:12px Consolas,monospace;background:#efeadf;padding:0 5px;border-radius:4px}
+.line{margin:2px 0;color:#2c3540}
+.film{margin:0;font-size:13px;color:var(--sub)}.film .n{margin-left:8px;color:var(--gold)}
+.note{margin:0;font-size:12px;color:var(--red)}
+.tags{list-style:none;padding:0;margin:2px 0 0;display:flex;flex-wrap:wrap;gap:5px}
+.tags li{font-size:12px;background:#f0ece2;border-radius:999px;padding:1px 9px}
+.doc{margin-top:auto;padding-top:6px;font-size:13px;color:var(--blue);text-decoration:none}
+.vars{display:flex;gap:6px;margin-top:4px}.vars img{width:31%;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
+.hide{display:none!important}
+#lb{position:fixed;inset:0;background:rgba(12,16,22,.9);display:none;place-items:center;z-index:10;cursor:zoom-out}
+#lb.on{display:grid}#lb img,#lb video{max-width:92vw;max-height:88vh;border-radius:8px}
+footer{max-width:1320px;margin:0 auto;padding:20px 32px 40px;color:var(--sub);font-size:12px;border-top:1px solid var(--line)}
+</style></head><body>
+<header>
+  <div class=mast><span>wysvideo · style gallery</span><span>视频风格 11 · 已固化 1 · 封面风格 16</span></div>
+  <h1>做过的风格，<em>一页</em>看完</h1>
+  <p class=dek>视频风格用 <code>vsNN</code> 编号、封面风格用 <code>csNN</code> 编号，中文名按美术语言（媒介 + 笔触/色彩）起，代表作是这个风格最典型的一期。鼠标移到视频卡片上播放 12 秒无声预览，点开看大图或完整预览。</p>
+</header>
+<nav>
+  <button data-f="all" class=on>全部</button><button data-f="video">视频风格</button><button data-f="cover">封面风格</button>
+  <span class=sep></span><button data-s="engine">已固化</button><button data-s="registered">已登记</button><button data-s="oneoff">一次性</button><button data-s="new">新登记封面</button>
+  <input id=q placeholder="搜索 ID / 名字 / 用途">
+</nav>
+<main>
+  <section id=sv><h2>视频风格 <span>vs · 点卡片看完整预览</span></h2><div class=grid>
+<article class="card v" data-kind="video" data-status="engine" data-video="../styles/graph-paper-pen/preview.mp4" data-poster="../styles/graph-paper-pen/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/graph-paper-pen/poster.jpg" alt=""><video muted loop playsinline preload=none></video><span class=play>▶ 预览</span></div>
+  <div class=meta>
+    <div class=row><span class=id>vs01</span><span class="st st-engine" title="有引擎和模板，可直接出新一期">已固化</span><span class=cat>速写板书</span></div>
+    <h3>方格纸红蓝笔<small>Graph Paper &amp; Red-Blue Pen</small></h3>
+    <div class=slug><code>graph-paper-pen</code><span class=alias>别名 从零高数</span></div>
+    <p class=line>区间测速把割线收成切线，再用同一句话，在方格纸上一行一行跟做两道真题。</p>
+    <p class=film>代表作《导数定义大题从 0 跟做》<span class=n>同风格 6 期</span></p>
+    <ul class=tags><li>真题跟做</li><li>零基础数学课</li><li>逐步推导</li></ul>
+    <a class=doc href="../styles/graph-paper-pen/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article>
+<article class="card v" data-kind="video" data-status="registered" data-video="../styles/dark-derivation-board/preview.mp4" data-poster="../styles/dark-derivation-board/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/dark-derivation-board/poster.jpg" alt=""><video muted loop playsinline preload=none></video><span class=play>▶ 预览</span></div>
+  <div class=meta>
+    <div class=row><span class=id>vs02</span><span class="st st-registered" title="多期在用，有代表作和画面规范，引擎待抽取">已登记</span><span class=cat>暗场板书</span></div>
+    <h3>暗底推导板<small>Dark Derivation Board</small></h3>
+    <div class=slug><code>dark-derivation-board</code><span class=alias>别名 《考研定积分解题流程图》推导板</span></div>
+    <p class=line>近黑底上一行一行排开推导，每行左侧黄/橙/红小标签标出写公式、计算、答案，底部章节进度条。</p>
+    <p class=film>代表作《考研证明题专题》<span class=n>同风格 10 期</span></p>
+    <ul class=tags><li>真题专题</li><li>多题串讲</li><li>英语长难句精讲</li></ul>
+    <a class=doc href="../styles/dark-derivation-board/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article>
+<article class="card v" data-kind="video" data-status="registered" data-video="" data-poster="../styles/dark-grid-flowchart/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/dark-grid-flowchart/poster.jpg" alt=""></div>
+  <div class=meta>
+    <div class=row><span class=id>vs03</span><span class="st st-registered" title="多期在用，有代表作和画面规范，引擎待抽取">已登记</span><span class=cat>暗场板书</span></div>
+    <h3>暗底网格图解<small>Dark Grid Flowchart</small></h3>
+    <div class=slug><code>dark-grid-flowchart</code><span class=alias>别名 3b1b 动态图解 + 暗色流程图</span></div>
+    <p class=line>淡蓝坐标网格上铺一张暗色重画的解题流程图，镜头逐支推进，左边 3b1b 式动态图解，右边解题模板。</p>
+    <p class=film>代表作《考研线代解题流程图》<span class=n>同风格 6 期</span></p>
+    <ul class=tags><li>解题流程图</li><li>知识地图</li><li>题型总览</li></ul>
+    <a class=doc href="../styles/dark-grid-flowchart/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article>
+<article class="card v" data-kind="video" data-status="registered" data-video="../styles/navy-data-cards/preview.mp4" data-poster="../styles/navy-data-cards/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/navy-data-cards/poster.jpg" alt=""><video muted loop playsinline preload=none></video><span class=play>▶ 预览</span></div>
+  <div class=meta>
+    <div class=row><span class=id>vs04</span><span class="st st-registered" title="多期在用，有代表作和画面规范，引擎待抽取">已登记</span><span class=cat>数据图表</span></div>
+    <h3>深蓝彩条数据卡<small>Navy Data Cards</small></h3>
+    <div class=slug><code>navy-data-cards</code><span class=alias>别名 深色数据卡</span></div>
+    <p class=line>深蓝黑底的圆角卡片里，青粉黄紫的条形图、环形图和绿黄红真题格子表一张张亮起。</p>
+    <p class=film>代表作《考研数三60分过线》<span class=n>同风格 10 期</span></p>
+    <ul class=tags><li>备考全景</li><li>重难点盘点</li><li>分数线规划</li></ul>
+    <a class=doc href="../styles/navy-data-cards/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article>
+<article class="card v" data-kind="video" data-status="registered" data-video="../styles/frosted-glass-briefing/preview.mp4" data-poster="../styles/frosted-glass-briefing/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/frosted-glass-briefing/poster.jpg" alt=""><video muted loop playsinline preload=none></video><span class=play>▶ 预览</span></div>
+  <div class=meta>
+    <div class=row><span class=id>vs05</span><span class="st st-registered" title="多期在用，有代表作和画面规范，引擎待抽取">已登记</span><span class=cat>编辑排版</span></div>
+    <h3>雾面玻璃简报<small>Frosted Glass Briefing</small></h3>
+    <div class=slug><code>frosted-glass-briefing</code><span class=alias>别名 竞赛简报风、玻璃期刊风</span></div>
+    <p class=line>浅底蓝粉光斑上的白色磨砂玻璃卡，宋体大标题、墨蓝正文、一处红，右上倒计时芯片。</p>
+    <p class=film>代表作《五分钟入门数学建模》<span class=n>同风格 5 期</span></p>
+    <ul class=tags><li>大学生竞赛科普</li><li>入门速览</li><li>规则讲解</li></ul>
+    <a class=doc href="../styles/frosted-glass-briefing/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article>
+<article class="card v" data-kind="video" data-status="registered" data-video="../styles/editorial-glass-data/preview.mp4" data-poster="../styles/editorial-glass-data/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/editorial-glass-data/poster.jpg" alt=""><video muted loop playsinline preload=none></video><span class=play>▶ 预览</span></div>
+  <div class=meta>
+    <div class=row><span class=id>vs06</span><span class="st st-registered" title="多期在用，有代表作和画面规范，引擎待抽取">已登记</span><span class=cat>数据图表</span></div>
+    <h3>米纸玻璃数据<small>Editorial Glass Data</small></h3>
+    <div class=slug><code>editorial-glass-data</code><span class=alias>别名 报纸玻璃</span></div>
+    <p class=line>米白纸色渐变上，圆角磨砂玻璃数字卡、大号衬线月份字，灰柱里只有一根红柱。</p>
+    <p class=film>代表作《2026AI大事》<span class=n>同风格 4 期</span></p>
+    <ul class=tags><li>年度回顾</li><li>时间线</li><li>资讯数据</li></ul>
+    <a class=doc href="../styles/editorial-glass-data/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article>
+<article class="card v" data-kind="video" data-status="registered" data-video="" data-poster="../styles/stock-footage-cut/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/stock-footage-cut/poster.jpg" alt=""></div>
+  <div class=meta>
+    <div class=row><span class=id>vs07</span><span class="st st-registered" title="多期在用，有代表作和画面规范，引擎待抽取">已登记</span><span class=cat>剪辑纪实</span></div>
+    <h3>实拍素材逐句剪<small>Stock Footage Cut</small></h3>
+    <div class=slug><code>stock-footage-cut</code></div>
+    <p class=line>每句旁白配一段开放许可的实拍素材，底部字幕，角落写素材署名。</p>
+    <p class=film>代表作《为什么中国人爱擦屁股》<span class=n>同风格 2 期</span></p>
+    <ul class=tags><li>冷知识</li><li>生活科普</li></ul>
+    <a class=doc href="../styles/stock-footage-cut/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article>
+<article class="card v" data-kind="video" data-status="registered" data-video="../styles/white-studio-3d/preview.mp4" data-poster="../styles/white-studio-3d/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/white-studio-3d/poster.jpg" alt=""><video muted loop playsinline preload=none></video><span class=play>▶ 预览</span></div>
+  <div class=meta>
+    <div class=row><span class=id>vs08</span><span class="st st-registered" title="多期在用，有代表作和画面规范，引擎待抽取">已登记</span><span class=cat>三维渲染</span></div>
+    <h3>白棚实物3D<small>White Studio 3D</small></h3>
+    <div class=slug><code>white-studio-3d</code><span class=alias>别名 实物科普</span></div>
+    <p class=line>白色影棚里，Cycles 渲染的陶瓷底座和金属实验装置在左，右边白卡片写公式，编号 01–28。</p>
+    <p class=film>代表作《初高中物理全景 PV》<span class=n>同风格 2 期</span></p>
+    <ul class=tags><li>物理实验</li><li>机构原理</li></ul>
+    <a class=doc href="../styles/white-studio-3d/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article>
+<article class="card v" data-kind="video" data-status="oneoff" data-video="../styles/paper-figure-explainer/preview.mp4" data-poster="../styles/paper-figure-explainer/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/paper-figure-explainer/poster.jpg" alt=""><video muted loop playsinline preload=none></video><span class=play>▶ 预览</span></div>
+  <div class=meta>
+    <div class=row><span class=id>vs09</span><span class="st st-oneoff" title="只做过一期，先登记备查">一次性</span><span class=cat>编辑排版</span></div>
+    <h3>米白纸本3D小人<small>Paper &amp; 3D Figures</small></h3>
+    <div class=slug><code>paper-figure-explainer</code></div>
+    <p class=line>米白纸底的白卡片配红色标题，3D 小人站在楼层图里讲制度。</p>
+    <p class=film>代表作《日本人交不交社保》</p>
+    <ul class=tags><li>社会制度</li><li>长篇科普</li></ul>
+    <a class=doc href="../styles/paper-figure-explainer/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article>
+<article class="card v" data-kind="video" data-status="oneoff" data-video="../styles/lavender-launch-pv/preview.mp4" data-poster="../styles/lavender-launch-pv/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/lavender-launch-pv/poster.jpg" alt=""><video muted loop playsinline preload=none></video><span class=play>▶ 预览</span></div>
+  <div class=meta>
+    <div class=row><span class=id>vs10</span><span class="st st-oneoff" title="只做过一期，先登记备查">一次性</span><span class=cat>产品展示</span></div>
+    <h3>紫雾开源PV<small>Lavender Launch PV</small></h3>
+    <div class=slug><code>lavender-launch-pv</code></div>
+    <p class=line>淡紫渐变底，一张张 Hugging Face 页面截图卡飞入，紫色粗字。</p>
+    <p class=film>代表作《千问开源 PV · 交给所有人》</p>
+    <ul class=tags><li>开源发布</li><li>品牌 PV</li></ul>
+    <a class=doc href="../styles/lavender-launch-pv/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article>
+<article class="card v" data-kind="video" data-status="oneoff" data-video="../styles/jigsaw-diorama-map/preview.mp4" data-poster="../styles/jigsaw-diorama-map/poster.jpg">
+  <div class=media><img loading=lazy src="../styles/jigsaw-diorama-map/poster.jpg" alt=""><video muted loop playsinline preload=none></video><span class=play>▶ 预览</span></div>
+  <div class=meta>
+    <div class=row><span class=id>vs11</span><span class="st st-oneoff" title="只做过一期，先登记备查">一次性</span><span class=cat>三维渲染</span></div>
+    <h3>拼图沙盘地图<small>Jigsaw Diorama Map</small></h3>
+    <div class=slug><code>jigsaw-diorama-map</code></div>
+    <p class=line>一块块拼图拼成地图，Q 版士兵在沙盘上行军。</p>
+    <p class=film>代表作《拼好给你·样片》</p>
+    <ul class=tags><li>历史战役</li><li>地图叙事</li></ul>
+    <a class=doc href="../styles/jigsaw-diorama-map/STYLE.md">规范 STYLE.md →</a>
+  </div>
+</article></div></section>
+  <section id=sc><h2>封面风格 <span>cs · 与 video-cover 风格库同名</span></h2><div class=grid>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><img loading=lazy src="../covers/img/cs01.jpg" alt="档案放大镜" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs01</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>档案放大镜<small>Archive Magnifier</small></h3>
+    <div class=slug><code>archive-magnifier</code></div>
+    <p class=line>浅灰纸面、圆角外框；左上衬线大标题 + 一行副标题 + 红色短线；右侧散落真实推文/网页截图卡，一个放大镜圈住关键句，旁边黑底小卡写一个数字</p>
+    <p class=film>代表作：Codex 进化史</p>
+    <ul class=tags><li>资讯</li><li>进化史</li><li>事件复盘</li></ul>
+    
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><img loading=lazy src="../covers/img/cs02.jpg" alt="终端日志" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs02</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>终端日志<small>Terminal Log</small></h3>
+    <div class=slug><code>terminal-log</code></div>
+    <p class=line>黑底琥珀色 CRT 扫描线，点阵大字标题；右侧 [ OK ] 式时间表，一行高亮 [ BREAKTHROUGH ]</p>
+    <p class=film>代表作：Codex 进化史</p>
+    <ul class=tags><li>开发者</li><li>AI 工具</li><li>编程</li></ul>
+    
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><img loading=lazy src="../covers/img/cs03.jpg" alt="案卷时间轴" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs03</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>案卷时间轴<small>Case-File Timeline</small></h3>
+    <div class=slug><code>case-timeline</code></div>
+    <p class=line>深色案卷板，白色无衬线标题 + 一句带年份高亮的副标题；底部年份刻度轴，截图卡用红线连到轴上的突变点</p>
+    <p class=film>代表作：Codex 进化史</p>
+    <ul class=tags><li>时间线</li><li>调查</li><li>为什么突然</li></ul>
+    
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><img loading=lazy src="../covers/img/cs04.jpg" alt="构成主义大数字" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs04</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>构成主义大数字<small>Constructivist Big Number</small></h3>
+    <div class=slug><code>constructivist-number</code></div>
+    <p class=line>米色纸 + 红黑两色；竖排标题、一个巨大红色数字、斜切红色色带压英文副标题；角落放 logo/截图</p>
+    <p class=film>代表作：Codex 进化史</p>
+    <ul class=tags><li>一个数字讲清的话题</li></ul>
+    
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><div class=nomedia>含第三方画面<br>仅在本机 gallery 显示</div></div>
+  <div class=meta>
+    <div class=row><span class=id>cs05</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>贴纸角色花字<small>Sticker Cast &amp; Shout Text</small></h3>
+    <div class=slug><code>sticker-cast</code></div>
+    <p class=line>放射线底；顶部描边大标题，重点词换色；3–4 个角色白边贴纸站成一排，每人身边一个斜放的描边花字</p>
+    <p class=film>代表作：为什么二次元语竟然是意大利语</p>
+    <ul class=tags><li>二次元</li><li>游戏</li><li>人物盘点</li></ul>
+    <p class=note>角色用自绘/重画图，不贴官方原图；代表作里的角色像官方作品，公开仓库不放图</p>
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><img loading=lazy src="../covers/img/cs06.jpg" alt="答题大字" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs06</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>答题大字<small>Quiz Big Type</small></h3>
+    <div class=slug><code>quiz-big-type</code></div>
+    <p class=line>纯白底；顶行三个品牌色名字用圆点隔开，中间一句粗黑提问，巨大红色数字，底部一句互动问</p>
+    <p class=film>代表作：Claude 与 GPT 相爱相杀</p>
+    <ul class=tags><li>对比</li><li>挑战</li><li>测验</li></ul>
+    
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><img loading=lazy src="../covers/img/cs07.jpg" alt="产品暗场" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs07</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>产品暗场<small>Product in the Dark</small></h3>
+    <div class=slug><code>product-dark</code></div>
+    <p class=line>近黑底，产品实拍/渲染占右侧并带一个黄色问号；左侧小号黄色标签 + 两行超粗白字 + 三个描边药丸标签，底部灰色型号小字</p>
+    <p class=film>代表作：MacBook Pro 触屏版大胆推测</p>
+    <ul class=tags><li>产品</li><li>推测</li><li>评测</li><li>教程</li></ul>
+    
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><img loading=lazy src="../covers/img/cs08.jpg" alt="真题数据卡" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs08</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>真题数据卡<small>Exam Data Cards</small></h3>
+    <div class=slug><code>exam-data-cards</code></div>
+    <p class=line>深海军蓝 + 淡数学符号；青色描边胶囊写年份，两行标题（第二行金色加粗），下方三张彩色描边数据卡（大号分数 + 两行说明）</p>
+    <p class=film>代表作：考研数学三·重难点必考</p>
+    <ul class=tags><li>考研</li><li>考点</li><li>数据结论</li></ul>
+    
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><img loading=lazy src="../covers/img/cs09.jpg" alt="片中流程图" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs09</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class="st st-default">考研默认</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>片中流程图<small>Film-Frame Flowchart</small></h3>
+    <div class=slug><code>film-frame-flowchart</code></div>
+    <p class=line>成片关键帧铺满下半屏，上方深色渐变压两行超大衬线标题（第二行金黄），右上一条斜放的金色横条写一句总结，左上细描边胶囊写系列/年份</p>
+    <p class=film>代表作：考研线代解题流程图</p>
+    <ul class=tags><li>解题流程图</li><li>知识地图</li><li>考研系列默认</li></ul>
+    
+    <div class=vars><img loading=lazy src="../covers/img/cs09_1.jpg" title="方格纸红蓝笔版（导数定义大题从 0 跟做）" alt="方格纸红蓝笔版（导数定义大题从 0 跟做）"></div>
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><img loading=lazy src="../covers/img/cs10.jpg" alt="问答大字" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs10</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>问答大字<small>Question Big Type</small></h3>
+    <div class=slug><code>question-big-type</code><span class=alias>别名 wolala封面、我捞捞捞封面</span></div>
+    <p class=line>AI 写实插画铺满，主体靠左、右侧压深蓝黑渐变；右侧三行粗黑描边大字（轻微斜体），白字，重点词黄、最关键一词红，结尾黄色大问号</p>
+    <p class=film>代表作：封面资产·问答大字</p>
+    <ul class=tags><li>知识问答</li><li>反常识「为什么」</li><li>脑洞假设</li></ul>
+    
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><img loading=lazy src="../covers/img/cs11.jpg" alt="出镜道具" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs11</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>出镜道具<small>Host with Prop</small></h3>
+    <div class=slug><code>host-with-prop</code></div>
+    <p class=line>真实摄影场景铺满，右侧压暗；2D AI 娘站左侧举道具，白色贴纸描边；白底蓝框斜标签 + 红箭头指向道具；右上红色眉标 + 两行描边大字（白/黄）</p>
+    <p class=film>代表作：封面资产·出镜道具</p>
+    <ul class=tags><li>知识科普</li><li>解题讲解</li></ul>
+    <p class=note>DeepSeek娘为 CC BY-NC-SA，商单不可用</p>
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="registered">
+  <div class=media><div class=nomedia>含第三方画面<br>仅在本机 gallery 显示</div></div>
+  <div class=meta>
+    <div class=row><span class=id>cs12</span><span class="st st-cregistered" title="已在 video-cover 风格库">已登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>报纸玻璃<small>Newspaper &amp; Glass</small></h3>
+    <div class=slug><code>newspaper-glass</code></div>
+    <p class=line>报头 + 日期线、衬线标题、一抹红，图片放圆角磨砂玻璃卡里</p>
+    <p class=film>代表作：古代有没有考研·上（样张）</p>
+    <ul class=tags><li>新闻解读</li><li>学术</li><li>人物致敬</li></ul>
+    <p class=note>样张底图含影视剧画面：公开仓库不放图，只在本机 gallery 显示</p>
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="new">
+  <div class=media><img loading=lazy src="../covers/img/cs13.jpg" alt="期刊红黑" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs13</span><span class="st st-cnew" title="项目里总结过，本次收进风格库">新登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>期刊红黑<small>Journal Red &amp; Black</small></h3>
+    <div class=slug><code>journal-red-black</code></div>
+    <p class=line>白底、黑色衬线大字为主体，红色 = 坑和重点；顶部红线 + 栏目眉标，右侧放片中关键帧小卡和一枚红色斜章</p>
+    <p class=film>代表作：往年真题连续考的坑·第 1 坑</p>
+    <ul class=tags><li>考研系列</li><li>真题盘点</li><li>避坑</li></ul>
+    
+    
+  </div>
+</article>
+<article class="card c vert" data-kind="cover" data-status="new">
+  <div class=media><img loading=lazy src="../covers/img/cs14.jpg" alt="牛皮纸试卷袋" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs14</span><span class="st st-cnew" title="项目里总结过，本次收进风格库">新登记</span><span class=cat>9:16</span></div>
+    <h3>牛皮纸试卷袋<small>Kraft Exam Envelope</small></h3>
+    <div class=slug><code>kraft-exam-envelope</code></div>
+    <p class=line>9:16 竖版；真实牛皮纸试卷袋底，绝密★启用前、衬线品牌标题 + Day N、今天的公式标签、悬念问句 + 三卷分值和占比大数字</p>
+    <p class=film>代表作：YM 考研跟背 Day 1</p>
+    <ul class=tags><li>竖屏日更</li><li>公式随背</li></ul>
+    
+    
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="new">
+  <div class=media><img loading=lazy src="../covers/img/cs15.jpg" alt="竞赛玻璃简报" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs15</span><span class="st st-cnew" title="项目里总结过，本次收进风格库">新登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>竞赛玻璃简报<small>Contest Glass Brief</small></h3>
+    <div class=slug><code>contest-glass-brief</code></div>
+    <p class=line>蓝白渐变光底；左上蓝色栏目眉标、右上计时胶囊 05:00；两行衬线大标题（数字蓝、第二行红）+ 红色药丸副标题；底部三张磨砂玻璃数据卡</p>
+    <p class=film>代表作：5 分钟入门美赛</p>
+    <ul class=tags><li>大学生竞赛科普</li><li>入门速览</li></ul>
+    
+    <div class=vars><img loading=lazy src="../covers/img/cs15_1.jpg" title="5 分钟入门数模" alt="5 分钟入门数模"></div>
+  </div>
+</article>
+<article class="card c" data-kind="cover" data-status="new">
+  <div class=media><img loading=lazy src="../covers/img/cs16.jpg" alt="爆款封面公式" class=zoom></div>
+  <div class=meta>
+    <div class=row><span class=id>cs16</span><span class="st st-cnew" title="项目里总结过，本次收进风格库">新登记</span><span class=cat>16:9 + 4:3</span></div>
+    <h3>爆款封面公式<small>Viral Cover Formula</small></h3>
+    <div class=slug><code>viral-formula</code></div>
+    <p class=line>实景照片 + 夸张表情的绿幕抠图角色 + 一个符号（黄色 ？/！）+ 不超过 8 个字的描边大字；分层：实景 → 巨字 → 角色 → 符号</p>
+    <p class=film>代表作：我们拆了影视飓风 941 张封面</p>
+    <ul class=tags><li>数码</li><li>生活实验</li><li>反常识</li></ul>
+    
+    
+  </div>
+</article></div></section>
+</main>
+<footer>由 gallery/build.py 根据 styles/*/style.json 和 covers/covers.json 生成。改数据后重新运行即可，不要手改本页。</footer>
+<div id=lb></div>
+<script>
+const cards=[...document.querySelectorAll('.card')],lb=document.getElementById('lb');
+let F='all',S=null;
+function apply(){const q=document.getElementById('q').value.trim().toLowerCase();
+ cards.forEach(c=>{const ok=(F==='all'||c.dataset.kind===F)&&(!S||c.dataset.status===S)&&(!q||c.textContent.toLowerCase().includes(q));c.classList.toggle('hide',!ok)});
+ document.getElementById('sv').classList.toggle('hide',F==='cover'||S==='new');document.getElementById('sc').classList.toggle('hide',F==='video'||S==='engine'||S==='oneoff');}
+document.querySelectorAll('nav [data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('nav [data-f]').forEach(x=>x.classList.toggle('on',x===b));apply()});
+document.querySelectorAll('nav [data-s]').forEach(b=>b.onclick=()=>{S=S===b.dataset.s?null:b.dataset.s;document.querySelectorAll('nav [data-s]').forEach(x=>x.classList.toggle('on',x.dataset.s===S));apply()});
+document.getElementById('q').oninput=apply;
+document.querySelectorAll('.card.v').forEach(c=>{const v=c.querySelector('video');if(!v)return;
+ c.onmouseenter=()=>{if(!v.src)v.src=c.dataset.video;v.currentTime=0;v.play().then(()=>c.classList.add('playing')).catch(()=>{})};
+ c.onmouseleave=()=>{v.pause();c.classList.remove('playing')};
+ c.querySelector('.media').onclick=()=>{lb.innerHTML='<video controls autoplay loop muted src="'+c.dataset.video+'"></video>';lb.classList.add('on')}});
+document.querySelectorAll('.zoom,.vars img').forEach(i=>i.onclick=e=>{e.stopPropagation();lb.innerHTML='<img src="'+i.src+'">';lb.classList.add('on')});
+lb.onclick=e=>{if(e.target.tagName!=='VIDEO'){lb.classList.remove('on');lb.innerHTML=''}};
+document.onkeydown=e=>{if(e.key==='Escape'){lb.classList.remove('on');lb.innerHTML=''}};
+</script></body></html>

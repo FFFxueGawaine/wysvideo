@@ -1,0 +1,24 @@
+{
+ "id": "vs07",
+ "slug": "stock-footage-cut",
+ "num": "07",
+ "status": "registered",
+ "en": "Stock Footage Cut",
+ "cn": "实拍素材逐句剪",
+ "alias_cn": [],
+ "category_en": "Edit & Archive",
+ "category_cn": "剪辑纪实",
+ "film_cn": "为什么中国人爱擦屁股",
+ "line_cn": "每句旁白配一段开放许可的实拍素材，底部字幕，角落写素材署名。",
+ "uses_cn": [
+  "冷知识",
+  "生活科普"
+ ],
+ "preview": {
+  "poster_src": "01-视频工程/为什么中国人爱擦屁股_冷知识/2026-11-07_v01/reviews/final_03.jpg"
+ },
+ "projects_cn": [
+  "为什么中国人爱擦屁股_冷知识",
+  "厕纸与水洗_素材匹配测试"
+ ]
+}

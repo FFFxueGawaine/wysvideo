@@ -1,6 +1,8 @@
 {
+ "id": "vs01",
  "slug": "graph-paper-pen",
  "num": "01",
+ "status": "engine",
  "en": "Graph Paper & Red-Blue Pen",
  "cn": "方格纸红蓝笔",
  "alias_cn": ["从零高数"],
@@ -13,5 +15,7 @@
  "uses": ["Exam problem walkthroughs", "Zero-basis math lessons", "Step-by-step derivations"],
  "uses_cn": ["真题跟做", "零基础数学课", "逐步推导"],
  "frame_sec": 345.0,
- "dur": 542.3
+ "dur": 542.3,
+ "preview": {"src": "01-视频工程/考研导数定义大题从0跟做/2026-12-06_v1/正片/out/导数定义大题从0跟做_一点处的导数.mp4", "start": 150, "dur": 12},
+ "projects_cn": ["考研导数定义大题从0跟做", "考研定积分应用大题从0跟做", "考研多元函数极值大题从0跟做", "考研级数大题从0跟做", "考研微分方程大题从0跟做", "考研无穷小比较选择题从0跟做"]
 }

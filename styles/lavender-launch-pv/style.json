@@ -1,0 +1,26 @@
+{
+ "id": "vs10",
+ "slug": "lavender-launch-pv",
+ "num": "10",
+ "status": "oneoff",
+ "en": "Lavender Launch PV",
+ "cn": "紫雾开源PV",
+ "alias_cn": [],
+ "category_en": "Product",
+ "category_cn": "产品展示",
+ "film_cn": "千问开源 PV · 交给所有人",
+ "line_cn": "淡紫渐变底，一张张 Hugging Face 页面截图卡飞入，紫色粗字。",
+ "uses_cn": [
+  "开源发布",
+  "品牌 PV"
+ ],
+ "preview": {
+  "src": "01-视频工程/千问开源PV/2026-11-11_v1/out/千问开源PV_交给所有人_v9_无旁白.mp4",
+  "start": 34,
+  "dur": 12
+ },
+ "frame_sec": 38,
+ "projects_cn": [
+  "千问开源PV"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "vs08",
+ "slug": "white-studio-3d",
+ "num": "08",
+ "status": "registered",
+ "en": "White Studio 3D",
+ "cn": "白棚实物3D",
+ "alias_cn": [
+  "实物科普"
+ ],
+ "category_en": "3D Render",
+ "category_cn": "三维渲染",
+ "film_cn": "初高中物理全景 PV",
+ "line_cn": "白色影棚里，Cycles 渲染的陶瓷底座和金属实验装置在左，右边白卡片写公式，编号 01–28。",
+ "uses_cn": [
+  "物理实验",
+  "机构原理"
+ ],
+ "preview": {
+  "src": "01-视频工程/初高中物理全景/2026-11-11_v1/out/PV_无声版.mp4",
+  "start": 150,
+  "dur": 12
+ },
+ "frame_sec": 154,
+ "projects_cn": [
+  "初高中物理全景",
+  "负刚度结构"
+ ]
+}

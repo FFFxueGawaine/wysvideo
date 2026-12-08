@@ -1,0 +1,26 @@
+{
+ "id": "vs09",
+ "slug": "paper-figure-explainer",
+ "num": "09",
+ "status": "oneoff",
+ "en": "Paper & 3D Figures",
+ "cn": "米白纸本3D小人",
+ "alias_cn": [],
+ "category_en": "Editorial",
+ "category_cn": "编辑排版",
+ "film_cn": "日本人交不交社保",
+ "line_cn": "米白纸底的白卡片配红色标题，3D 小人站在楼层图里讲制度。",
+ "uses_cn": [
+  "社会制度",
+  "长篇科普"
+ ],
+ "preview": {
+  "src": "01-视频工程/日本人交不交社保/成片/日本人交不交社保_v1.mp4",
+  "start": 630,
+  "dur": 12
+ },
+ "frame_sec": 634,
+ "projects_cn": [
+  "日本人交不交社保"
+ ]
+}

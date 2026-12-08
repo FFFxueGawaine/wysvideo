@@ -1,0 +1,32 @@
+{
+ "id": "vs06",
+ "slug": "editorial-glass-data",
+ "num": "06",
+ "status": "registered",
+ "en": "Editorial Glass Data",
+ "cn": "米纸玻璃数据",
+ "alias_cn": [
+  "报纸玻璃"
+ ],
+ "category_en": "Data & Charts",
+ "category_cn": "数据图表",
+ "film_cn": "2026AI大事",
+ "line_cn": "米白纸色渐变上，圆角磨砂玻璃数字卡、大号衬线月份字，灰柱里只有一根红柱。",
+ "uses_cn": [
+  "年度回顾",
+  "时间线",
+  "资讯数据"
+ ],
+ "preview": {
+  "src": "01-视频工程/2026AI大事/2026-12-05_v1/out/2026AI大事_v1_音效版.mp4",
+  "start": 40,
+  "dur": 12
+ },
+ "frame_sec": 44,
+ "projects_cn": [
+  "2026AI大事",
+  "中转站时间线（v4 浅色样张）",
+  "Claude与GPT相爱相杀",
+  "Codex进化史"
+ ]
+}

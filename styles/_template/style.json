@@ -1,6 +1,8 @@
 {
+ "id": "vsNN",
  "slug": "my-style",
- "num": "",
+ "num": "NN",
+ "status": "registered",
  "en": "My Style",
  "cn": "我的风格",
  "alias_cn": [],
@@ -10,14 +12,10 @@
  "film_cn": "代表作片名",
  "line": "One sentence: what happens in the demo film.",
  "line_cn": "一句话：代表作里发生了什么。",
- "uses": [
-  "Use one",
-  "Use two"
- ],
- "uses_cn": [
-  "用途一",
-  "用途二"
- ],
+ "uses": ["Use one", "Use two"],
+ "uses_cn": ["用途一", "用途二"],
  "frame_sec": 0,
- "dur": 0
+ "dur": 0,
+ "preview": {"src": "01-视频工程/<代表作>/<期>/out/<成片>.mp4", "start": 0, "dur": 12},
+ "projects_cn": ["<代表作工程名>"]
 }

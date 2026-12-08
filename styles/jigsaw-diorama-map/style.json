@@ -1,0 +1,26 @@
+{
+ "id": "vs11",
+ "slug": "jigsaw-diorama-map",
+ "num": "11",
+ "status": "oneoff",
+ "en": "Jigsaw Diorama Map",
+ "cn": "拼图沙盘地图",
+ "alias_cn": [],
+ "category_en": "3D Render",
+ "category_cn": "三维渲染",
+ "film_cn": "拼好给你·样片",
+ "line_cn": "一块块拼图拼成地图，Q 版士兵在沙盘上行军。",
+ "uses_cn": [
+  "历史战役",
+  "地图叙事"
+ ],
+ "preview": {
+  "src": "01-视频工程/拼好给你样片/2026-12-06_v4/out/样片_v4.mp4",
+  "start": 3,
+  "dur": 12
+ },
+ "frame_sec": 7,
+ "projects_cn": [
+  "拼好给你样片"
+ ]
+}
